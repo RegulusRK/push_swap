@@ -6,7 +6,7 @@
 /*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 20:22:44 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:20:17 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/08 18:23:21 by adrianda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,10 @@ void	get_cheapest_move(t_push_swap *push_swap, t_move *best_move)
 	}
 }
 
-
 void	push_cheapest_to_b(t_push_swap *push_swap)
 {
-    t_move	best_move;
+	t_move	best_move;
 
 	get_cheapest_move(push_swap, &best_move);
 	apply_moves(push_swap, &best_move);
 }
-

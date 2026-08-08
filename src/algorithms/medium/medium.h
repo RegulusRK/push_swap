@@ -6,7 +6,7 @@
 /*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 15:14:10 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:19:59 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/08 16:15:08 by adrianda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,7 @@
 # define COMPLEX_H
 
 #include "../common/common.h"
+
+int	chunk_size(int size);
 
 #endif
