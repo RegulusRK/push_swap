@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   r_reverse.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/23 15:08:51 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/01 18:16:12 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/08 17:53:24 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ void	rra(t_push_swap *push_swap)
 		return ;
 	reverse_values(&push_swap->stack_a);
 	count_op(push_swap, OP_RRA);
+	ft_putstr_fd("rra\n", 1);
 }
 
 void	rrb(t_push_swap *push_swap)
@@ -42,6 +43,7 @@ void	rrb(t_push_swap *push_swap)
 		return ;
 	reverse_values(&push_swap->stack_b);
 	count_op(push_swap, OP_RRB);
+	ft_putstr_fd("rrb\n", 1);
 }
 
 void	rrr(t_push_swap *push_swap)
@@ -53,4 +55,5 @@ void	rrr(t_push_swap *push_swap)
 	reverse_values(&push_swap->stack_a);
 	reverse_values(&push_swap->stack_b);
 	count_op(push_swap, OP_RRR);
+	ft_putstr_fd("rrr\n", 1);
 }

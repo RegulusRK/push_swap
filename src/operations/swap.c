@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/23 15:08:59 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/01 18:26:35 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/08 17:53:48 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ void	sa(t_push_swap *push_swap)
 		return ;
 	swap_values(&push_swap->stack_a);
 	count_op(push_swap, OP_SA);
+	ft_putstr_fd("sa\n", 1);
 }
 
 void	sb(t_push_swap *push_swap)
@@ -40,6 +41,7 @@ void	sb(t_push_swap *push_swap)
 		return ;
 	swap_values(&push_swap->stack_b);
 	count_op(push_swap, OP_SB);
+	ft_putstr_fd("sb\n", 1);
 }
 
 void	ss(t_push_swap *push_swap)
@@ -51,4 +53,5 @@ void	ss(t_push_swap *push_swap)
 	swap_values(&push_swap->stack_a);
 	swap_values(&push_swap->stack_b);
 	count_op(push_swap, OP_SS);
+	ft_putstr_fd("ss\n", 1);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/23 15:08:55 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/01 18:17:19 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/08 17:53:34 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ void	ra(t_push_swap *push_swap)
 		return ;
 	rotate_values(&push_swap->stack_a);
 	count_op(push_swap, OP_RA);
+	ft_putstr_fd("ra\n", 1);
 }
 
 void	rb(t_push_swap *push_swap)
@@ -40,6 +41,7 @@ void	rb(t_push_swap *push_swap)
 		return ;
 	rotate_values(&push_swap->stack_b);
 	count_op(push_swap, OP_RB);
+	ft_putstr_fd("rb\n", 1);
 }
 
 void	rr(t_push_swap *push_swap)
@@ -51,4 +53,5 @@ void	rr(t_push_swap *push_swap)
 	rotate_values(&push_swap->stack_a);
 	rotate_values(&push_swap->stack_b);
 	count_op(push_swap, OP_RR);
+	ft_putstr_fd("rr\n", 1);
 }
