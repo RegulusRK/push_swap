@@ -6,7 +6,7 @@
 /*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/22 17:59:37 by adrianda          #+#    #+#             */
-/*   Updated: 2026/07/28 15:05:18 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/08 19:47:22 by adrianda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	test_simple_sort(int *values, int n)
 	push_swap = build_dummy_stack(values, n, NULL, 0);
 	printf("=== ANTES ===\n");
 	print_stack(push_swap->stack_a);
-	complex_sort(push_swap);
+	medium_sort(push_swap);
 	printf("=== DEPOIS ===\n");
 	print_stack(push_swap->stack_a);
 	if (is_sorted(push_swap->stack_a))

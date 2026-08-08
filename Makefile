@@ -1,3 +1,15 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/07/16 12:37:14 by adrianda          #+#    #+#              #
+#    Updated: 2026/08/08 19:58:08 by rafcrist         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 NAME = push_swap
 
 CC = cc
@@ -19,8 +31,7 @@ DIR_COMMON = src/algorithms/common/
 DIR_SIMPLE = src/algorithms/simple/
 DIR_STRATEGY = src/strategy/
 DIR_COMPLEX = src/algorithms/complex/
-
-# DIR_MEDIUM = src/algorithms/medium/
+DIR_MEDIUM = src/algorithms/medium/
 
 
 # Arquivos
@@ -45,39 +56,22 @@ SRC_METRICS = $(DIR_METRICS)count_op.c \
 	$(DIR_METRICS)disorder.c \
 	$(DIR_METRICS)benchmark.c \
 	$(DIR_METRICS)benchmark_ops.c
+	
+SRC_STRATEGY = $(DIR_STRATEGY)dispatch.c
 
 SRC_INIT = $(DIR_INIT)init_push_swap.c
 
 SRC_ERROR = $(DIR_ERROR)error.c
-
-SRC_COMMON = $(DIR_COMMON)cost.c \
-	$(DIR_COMMON)moves.c \
-	$(DIR_COMMON)position.c \
-	$(DIR_COMMON)sort_three.c \
-	$(DIR_COMMON)return_to_a.c
-
-SRC_SIMPLE = $(DIR_SIMPLE)simple_sort.c \
-	$(DIR_SIMPLE)sort_push.c
-
+SRC_COMMON = $(DIR_COMMON)cost.c $(DIR_COMMON)moves.c $(DIR_COMMON)position.c \
+             $(DIR_COMMON)sort_three.c $(DIR_COMMON)return_to_a.c
+SRC_SIMPLE = $(DIR_SIMPLE)simple_sort.c $(DIR_SIMPLE)sort_push.c
+SRC_MEDIUM = $(DIR_MEDIUM)chunk_calc.c $(DIR_MEDIUM)medium_sort.c
 SRC_COMPLEX = $(DIR_COMPLEX)complex_sort.c
 
-SRC_STRATEGY = $(DIR_STRATEGY)dispatch.c
-
-# SRC_MEDIUM = $(DIR_MEDIUM)...
-# SRC_COMPLEX = $(DIR_COMPLEX)...
-
-SRCS = $(SRC_MAIN) \
-	$(SRC_PARSE) \
-	$(SRC_STACK) \
-	$(SRC_NODE) \
-	$(SRC_OPERATIONS) \
-	$(SRC_METRICS) \
-	$(SRC_SIMPLE) \
-	$(SRC_COMPLEX) \
-	$(SRC_INIT) \
-	$(SRC_ERROR) \
-	$(SRC_COMMON) \
-	$(SRC_STRATEGY)
+# Junção de todos os arquivos fonte
+SRCS = $(SRC_MAIN) $(SRC_PARSE) $(SRC_STACK) $(SRC_NODE) $(SRC_OPERATIONS) \
+       $(SRC_METRICS) $(SRC_INIT) $(SRC_ERROR) $(SRC_COMMON) \
+	   $(SRC_SIMPLE) $(SRC_MEDIUM) $(SRC_COMPLEX) $(SRC_STRATEGY)
 
 OBJS = $(SRCS:.c=.o)
 

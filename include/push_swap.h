@@ -6,7 +6,7 @@
 /*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 13:08:00 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:37:37 by rafcrist         ###   ########.fr       */
+/*   Updated: 2026/08/08 19:51:20 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,6 +116,8 @@ void			print_op_counts(t_push_swap *push_swap);
 void			benchmark(t_push_swap *push_swap);
 /* --- SIMPLE CONTROLLER --- */
 void			simple_sort(t_push_swap *push_swap);
+/* --- MEDIUM CONTROLLER --- */
+void	medium_sort(t_push_swap *push_swap);
 /* --- COMPLEX CONTROLLER --- */
 void	complex_sort(t_push_swap *push_swap);
 /* --- TEMPORÁRIO: ambiente de testes --- */

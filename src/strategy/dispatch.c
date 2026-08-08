@@ -6,7 +6,7 @@
 /*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 16:21:58 by rafcrist          #+#    #+#             */
-/*   Updated: 2026/08/08 15:52:46 by rafcrist         ###   ########.fr       */
+/*   Updated: 2026/08/08 19:56:08 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,11 @@ static void	adaptive_strategy(t_push_swap *push_swap)
 		push_swap->strategy_selected = FLAG_SIMPLE;
 		simple_sort(push_swap);
 	}
-/*	else if (push_swap->disorder < 0.5)
+	else if (push_swap->disorder < 0.5)
 	{
 		push_swap->strategy_selected = FLAG_MEDIUM;
 		medium_sort(push_swap);
-	}*/
+	}
 	else
 	{
 		push_swap->strategy_selected = FLAG_COMPLEX;
@@ -38,11 +38,11 @@ void	dispatch_strategy(t_push_swap *push_swap)
 		push_swap->strategy_selected = FLAG_SIMPLE;
 		simple_sort(push_swap);
 	}
- /*	else if (push_swap->strategy == FLAG_MEDIUM)
+ 	else if (push_swap->strategy == FLAG_MEDIUM)
 	{
 		push_swap->strategy_selected = FLAG_MEDIUM;
 		medium_sort(push_swap);
-	}*/
+	}
 	else if (push_swap->strategy == FLAG_COMPLEX)
 	{
 		push_swap->strategy_selected = FLAG_COMPLEX;
