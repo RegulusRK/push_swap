@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   common.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 15:12:50 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:12:51 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:28:00 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@
 
 typedef struct s_move
 {
-    t_node	*node_a;
-    t_node	*target_b;
-    int		cost_a;
+	t_node	*node_a;
+	t_node	*target_b;
+	int		cost_a;
 	int		cost_b;
 	int		total_cost;
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex_sort.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 15:13:29 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:20:50 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:37:31 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	process_bit(t_push_swap *push_swap, int index, int stack_len)
 			pb(push_swap);
 		i++;
 	}
-} 
+}
 
 static int	max_bit(int max_rank)
 {
@@ -49,7 +49,6 @@ static int	max_bit(int max_rank)
 	}
 	return (i);
 }
-
 
 void	complex_sort(t_push_swap *push_swap)
 {

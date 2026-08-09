@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   moves.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 20:22:40 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:21:15 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:30:30 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ void	apply_moves(t_push_swap *push_swap, t_move *move)
 	rotate_b(push_swap, move);
 	pb(push_swap);
 }
-
 
 void	rotate_both(t_push_swap *push_swap, t_move *move)
 {
@@ -37,7 +36,6 @@ void	rotate_both(t_push_swap *push_swap, t_move *move)
 	}
 }
 
-
 void	rotate_a(t_push_swap *push_swap, t_move *move)
 {
 	while (move->cost_a > 0)
@@ -51,7 +49,6 @@ void	rotate_a(t_push_swap *push_swap, t_move *move)
 		move->cost_a++;
 	}
 }
-
 
 void	rotate_b(t_push_swap *push_swap, t_move *move)
 {

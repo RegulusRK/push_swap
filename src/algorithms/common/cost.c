@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cost.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 20:21:55 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:21:17 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:32:27 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 
 int	get_single_cost(int size, int index)
 {
-    if (index <= size / 2)
-        return (index);
-    else return ((size - index) * -1);
+	if (index <= size / 2)
+		return (index);
+	else
+		return ((size - index) * -1);
 }
-
 
 static void	set_cost_a(t_node *stack_a, t_move *move)
 {
@@ -29,7 +29,6 @@ static void	set_cost_a(t_node *stack_a, t_move *move)
 	index_a = get_index(stack_a, move->node_a);
 	move->cost_a = get_single_cost(size_a, index_a);
 }
-
 
 static void	set_cost_b(t_node *stack_b, t_move *move)
 {
@@ -46,18 +45,16 @@ static void	set_cost_b(t_node *stack_b, t_move *move)
 	move->cost_b = get_single_cost(size_b, index_b);
 }
 
-
 void	calculate_cost(t_node *stack_a, t_node *stack_b, t_move *move)
 {
 	set_cost_a(stack_a, move);
 	set_cost_b(stack_b, move);
 }
 
-
 void	optimize_total_cost(t_move *move)
 {
 	int	cost_a;
-	int cost_b;
+	int	cost_b;
 
 	cost_a = move->cost_a;
 	cost_b = move->cost_b;

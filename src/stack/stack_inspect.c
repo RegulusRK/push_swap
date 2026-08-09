@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_inspect.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/23 18:53:27 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/01 21:18:19 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:30:57 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ int	stack_size(t_node *stack)
 	return (i);
 }
 
-
 int	is_sorted(t_node *stack)
 {
 	if (!stack)
@@ -36,7 +35,6 @@ int	is_sorted(t_node *stack)
 		return (1);
 	return (0);
 }
-
 
 t_node	*find_tail(t_node *stack)
 {
@@ -49,7 +47,6 @@ t_node	*find_tail(t_node *stack)
 	tail = stack;
 	return (tail);
 }
-
 
 int	get_index(t_node *stack, t_node *node)
 {
@@ -70,8 +67,8 @@ int	get_index(t_node *stack, t_node *node)
 
 int	get_rank(t_push_swap *push_swap, t_node *node)
 {
-	int	rank;
-	t_node *current;
+	int		rank;
+	t_node	*current;
 
 	rank = 0;
 	current = push_swap->stack_a;

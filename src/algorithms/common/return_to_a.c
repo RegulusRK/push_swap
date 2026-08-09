@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   return_to_a.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 15:13:03 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:21:05 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:33:58 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "common.h"
-
 
 void	rotate_stack_a(t_push_swap *push_swap, t_node *target)
 {

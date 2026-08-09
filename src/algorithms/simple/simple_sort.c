@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 20:22:35 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:20:38 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:26:52 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ void	greedy_sort(t_push_swap *push_swap)
 	push_all_to_a(push_swap);
 	final_alignment(push_swap);
 }
-
 
 void	simple_sort(t_push_swap *push_swap)
 {

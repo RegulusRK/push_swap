@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   complex.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/08 15:14:05 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 15:20:26 by adrianda         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:37:12 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef COMPLEX_H
 # define COMPLEX_H
 
-#include "../common/common.h"
+# include "../common/common.h"
 
 #endif

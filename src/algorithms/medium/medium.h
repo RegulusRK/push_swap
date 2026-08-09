@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   medium.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/08 15:14:10 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/08 16:15:08 by adrianda         ###   ########.fr       */
+/*   Created: 2026/08/09 13:38:00 by rafcrist          #+#    #+#             */
+/*   Updated: 2026/08/09 13:43:35 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef COMPLEX_H
-# define COMPLEX_H
+#ifndef MEDIUM_H
+# define MEDIUM_H
 
-#include "../common/common.h"
+# include "../common/common.h"
 
 int	chunk_size(int size);
 

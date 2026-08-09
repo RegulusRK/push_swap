@@ -6,7 +6,7 @@
 /*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 14:27:35 by rafcrist          #+#    #+#             */
-/*   Updated: 2026/08/07 21:55:41 by rafcrist         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:12:23 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,8 @@ static int	total_op(t_push_swap *push_swap)
 static void	print_disorder(t_push_swap *push_swap)
 {
 	int	scaled;
-	
+
 	scaled = (int)(push_swap->disorder * 10000 + 0.5);
-	
 	ft_putnbr_fd(scaled / 100, 2);
 	ft_putchar_fd('.', 2);
 	if (scaled % 100 < 10)
@@ -75,4 +74,3 @@ void	benchmark(t_push_swap *push_swap)
 	ft_putchar_fd('\n', 2);
 	print_op_counts(push_swap);
 }
-

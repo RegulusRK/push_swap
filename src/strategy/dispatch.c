@@ -6,7 +6,7 @@
 /*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 16:21:58 by rafcrist          #+#    #+#             */
-/*   Updated: 2026/08/08 19:56:08 by rafcrist         ###   ########.fr       */
+/*   Updated: 2026/08/09 13:40:43 by rafcrist         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	dispatch_strategy(t_push_swap *push_swap)
 		push_swap->strategy_selected = FLAG_SIMPLE;
 		simple_sort(push_swap);
 	}
- 	else if (push_swap->strategy == FLAG_MEDIUM)
+	else if (push_swap->strategy == FLAG_MEDIUM)
 	{
 		push_swap->strategy_selected = FLAG_MEDIUM;
 		medium_sort(push_swap);
