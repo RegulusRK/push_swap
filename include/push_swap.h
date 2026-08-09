@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rafcrist <rafcrist@student.42.fr>          +#+  +:+       +#+        */
+/*   By: adrianda <adrianda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 13:08:00 by adrianda          #+#    #+#             */
-/*   Updated: 2026/08/09 13:36:52 by rafcrist         ###   ########.fr       */
+/*   Updated: 2026/08/09 17:47:49 by adrianda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h> // retirar depois
 # include "libft.h"
 
 # define GET_MIN 0
@@ -120,8 +119,4 @@ void			simple_sort(t_push_swap *push_swap);
 void			medium_sort(t_push_swap *push_swap);
 /* --- COMPLEX CONTROLLER --- */
 void			complex_sort(t_push_swap *push_swap);
-/* --- TEMPORÁRIO: ambiente de testes --- */
-t_push_swap		*build_dummy_stack(int *values_a, int n_a,
-					int *values_b, int n_b);
-void			print_stack(t_node *stack_a);
 #endif
