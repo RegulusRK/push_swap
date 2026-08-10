@@ -1,179 +1,670 @@
-<big>*This project has been created as part of the 42 curriculum by rafcrist and adrianda*</big>
+# push_swap
+
+> *This project was created as part of the 42 São Paulo curriculum by [rafcrist](https://github.com/RegulusRK) and [adrianda](https://github.com/devadrianoabner).*
 
 ## Description
 
-`push_swap` is an algorithmic project that requires sorting data on a stack, with a limited set of instructions, using the lowest possible number of actions. 
+`push_swap` is an algorithmic project written in C whose goal is to sort a sequence of integers using only two stacks and a restricted set of operations.
 
-Unlike simple sorting exercises, this project explores algorithmic complexity in a highly concrete way. Armed with only two stacks (`a` and `b`) and a handful of awkwardly limited moves (like `sa`, `pb`, `ra`, `rra`), the challenge is to write a C program that calculates and displays the optimal sequence of operations to sort the integers provided as arguments.
+Instead of simply sorting an array, the program must determine an efficient sequence of stack operations such as:
 
-<small>*Because Swap_push doesn’t feel as natural*</small>
-<small>*By: École 42 (São Paulo)*</small>
+* `sa`, `sb`, `ss`
+* `pa`, `pb`
+* `ra`, `rb`, `rr`
+* `rra`, `rrb`, `rrr`
 
-### The Journey & Challenges
+The challenge is not only to produce the correct result, but to do so while keeping the number of operations as low as possible.
 
-Starting projects at 42 is always a challenge. However, after completing [libft](https://github.com/devadrianoabner/lib_ft), [ft_printf](https://github.com/devadrianoabner/ft_printf), and [Get Next Line](https://github.com/devadrianoabner/get_next_line), the beginning of `push_swap` felt a bit smoother. 
+For me, `push_swap` was the point in the 42 curriculum where algorithm design became much more concrete. Previous projects focused heavily on understanding C, memory, file descriptors and recreating existing behavior. Here, the main question became:
 
-It might sound trivial, but actually reading the subject (the official PDF) is incredibly important. When we start the curriculum, the peer-to-peer environment allows us to chat and begin projects based on "good gossip" without fully reading the requirements. I, like many peers, started and finished projects like `printf` without reading the entire subject. But with `push_swap`, I realized how rich the PDF is, providing essential nuances that word-of-mouth simply misses. I learned that our habit of seeking shortcuts often deprives us of crucial information, ultimately putting us on much longer paths. Let this be a lesson for the future.
+**How do I choose and structure an algorithm according to the characteristics of the input?**
 
-Beyond this initial friction, the mathematical complexity of `push_swap` is remarkable. Trying to build an optimal sorting algorithm from scratch, relying solely on raw math without referencing existing paradigms, would take a junior developer months, if not years. Therefore, we leveraged established theories and adaptations, such as the Turk algorithm (popularized by a fellow 42 student), alongside mathematical concepts to understand and implement Radix and chunk-based Insertion sorts.
+---
 
-Finally, working as a duo was an incredible opportunity. Throughout the entire project, we coded, debugged, and learned side by side. We maintained a very clean organizational structure: we researched project architecture models, strictly applied Conventional Commits, and managed our workflow using a Kanban board. Interestingly, despite exchanging many text messages, our communication functioned best through our Trello cards and detailed commit messages rather than casual chat. This async, documentation-first approach is an excellent indicator of professional performance and teamwork.
+## What This Project Implements
 
-*Feel free to explore our entire workflow, daily logs, and documentation on our [Trello Board](https://trello.com/b/hEQeEnAV).*
+Instead of relying on a single sorting strategy, our implementation supports different algorithms with different complexity characteristics:
 
-## Instructions
+| Strategy | Algorithm                 | Complexity       |
+| -------- | ------------------------- | ---------------- |
+| Simple   | Turk Sort adaptation      | `O(n²)`          |
+| Medium   | Chunk Sort + cost engine  | `O(n√n)`         |
+| Complex  | Binary Radix Sort         | `O(n log n)`     |
+| Adaptive | Disorder-based dispatcher | Depends on input |
 
-### Build
+The program can automatically analyze the input and select a strategy or allow the strategy to be explicitly selected through command-line flags.
 
-A Makefile is provided to compile the source files to the required output using cc with the flags `-Wall`, `-Wextra`, and `-Werror`.
+---
+
+## Build
+
+The project is compiled using `cc` with the mandatory 42 flags:
+
+```bash
+-Wall -Wextra -Werror
+```
+
+Compile with:
 
 ```bash
 make
 ```
-### Usage
-Run the program with a list of integers as arguments. The first argument will be at the top of stack
+
+Clean object files:
+
+```bash
+make clean
+```
+
+Remove object files and the executable:
+
+```bash
+make fclean
+```
+
+Recompile everything:
+
+```bash
+make re
+```
+
+---
+
+## Usage
+
+Basic usage:
 
 ```bash
 ./push_swap 2 1 3 6 5 8
 ```
 
-#### Strategy Selectors:
+The program prints the sequence of operations required to sort stack `a`.
 
- 
+Example:
 
-**Strategy Selectors:**
-You can force the program to use a specific algorithmic complexity by passing an optional flag as the first argument:
-*   `--simple`: Forces the O(n^2) algorithm.
-*   `--medium`: Forces the O(n√n) algorithm.
-*   `--complex`: Forces the O(n log n) algorithm.
-*   `--adaptive`: Selects the strategy based on the calculated disorder (Default behavior).
+```text
+pb
+sa
+ra
+pa
+```
 
-**Benchmark Mode:**
-To see performance metrics (sent to `stderr`), use the `--bench` flag:
+If the input is already sorted, the program produces no sorting operations.
+
+---
+
+## Input Validation
+
+The parser validates the input before the sorting process begins.
+
+It handles cases such as:
+
+* duplicated integers;
+* non-numeric values;
+* values outside the signed integer range;
+* malformed arguments;
+* optional strategy flags;
+* multiple numeric arguments.
+
+Invalid input results in:
+
+```text
+Error
+```
+
+being written to `stderr`.
+
+Input validation was treated as a separate responsibility from the sorting algorithms so that invalid data never reaches the algorithmic layer.
+
+---
+
+# Sorting Strategies
+
+## Simple — `O(n²)`
+
+```bash
+./push_swap --simple 4 2 5 1 3
+```
+
+The Simple strategy is based on a **Turk Sort adaptation**.
+
+Each node is analyzed according to the cost required to move it into its correct position.
+
+The algorithm evaluates factors such as:
+
+* current position;
+* target position;
+* rotations required in stack `a`;
+* rotations required in stack `b`;
+* opportunities to combine rotations with `rr` or `rrr`.
+
+The cheapest candidate is then moved.
+
+This strategy is particularly useful for smaller stacks and inputs where a cost-based approach can produce compact operation sequences.
+
+---
+
+## Medium — `O(n√n)`
+
+```bash
+./push_swap --medium 4 2 5 1 3
+```
+
+The Medium strategy combines **Chunk Sort** with the cost-based logic used by the Turk implementation.
+
+The elements are first normalized into ranks and divided into approximately `√n` groups.
+
+Elements belonging to the current chunk are gradually transferred from stack `a` to stack `b`.
+
+Once the partitioning phase is complete, the shared cost engine is used while reconstructing stack `a`.
+
+This gives the project a middle ground between the more expensive cost-based strategy and Radix Sort.
+
+---
+
+## Complex — `O(n log n)`
+
+```bash
+./push_swap --complex 4 2 5 1 3
+```
+
+The Complex strategy uses an adaptation of **LSD Binary Radix Sort**.
+
+Before sorting, the original integer values are converted into sequential ranks:
+
+```text
+Original:
+
+-30   500   7   100
+
+Ranks:
+
+  0     3   1     2
+```
+
+Working with ranks provides two important benefits:
+
+1. the original magnitude and sign of the integers no longer matter;
+2. Radix only needs enough bits to represent values between `0` and `n - 1`.
+
+Each bit is then inspected using bitwise operations.
+
+Conceptually:
+
+```c
+(rank >> bit) & 1
+```
+
+If the bit is `0`, the element is pushed to stack `b`.
+
+If the bit is `1`, stack `a` is rotated.
+
+After each pass, the elements in `b` are pushed back to `a`.
+
+Repeating this process for every required bit produces a sorted stack.
+
+---
+
+# Adaptive Strategy
+
+The default behavior of the project is the **Adaptive strategy**:
+
+```bash
+./push_swap --adaptive 4 2 5 1 3
+```
+
+or simply:
+
+```bash
+./push_swap 4 2 5 1 3
+```
+
+Before sorting begins, the program calculates how disordered the input is.
+
+The disorder metric is normalized between:
+
+```text
+0.0 → completely ordered
+1.0 → highly disordered
+```
+
+The dispatcher then selects an algorithm according to the result:
+
+```text
+disorder < 0.20
+        ↓
+     SIMPLE
+
+0.20 <= disorder < 0.50
+        ↓
+     MEDIUM
+
+disorder >= 0.50
+        ↓
+     COMPLEX
+```
+
+This was one of the most interesting parts of the project for me because it changed the problem from simply implementing algorithms into **deciding when an algorithm should be used**.
+
+---
+
+# Benchmark Mode
+
+The project also includes a benchmark mode:
+
 ```bash
 ./push_swap --bench --adaptive 4 67 3 87 23
 ```
 
-## Algorithm & Justification
+Benchmark information is written to `stderr`, keeping it separated from the actual Push_swap operations written to `stdout`.
 
-To enforce a rigorous understanding of algorithmic complexity, this project integrates four distinct sorting strategies.
+The benchmark system allows the implementation to inspect information such as:
 
-*   **Simple Strategy O(n^2):**
-    *   **Algorithm:** Turk Sort adaptation.
-    *   **Justification:** For very small or low-disorder stacks, this baseline algorithm calculates the cheapest movement cost for every node. While technically O(n^2) due to the nested loops checking optimal insertion points, it is extremely efficient in generating the absolute minimum number of operations for tiny datasets.
+* calculated disorder;
+* selected strategy;
+* expected complexity class;
+* total number of operations;
+* operation distribution.
 
-*   **Medium Strategy O(n√n):**
-    *   **Algorithm:** Chunk Sort (Block-based partitioning) combined with the Turk Sort cost-engine.
-    *   **Justification:** The stack `a` is mathematically sliced into chunks (approximately √n). We iterate through `a`, pushing elements to `b` if their rank falls within the current chunk limit. This creates a roughly layered stack `b`. Returning the nodes to `a` utilizes the Turk logic to find the absolute cheapest moves. This bounds the operations to the O(n√n) complexity class while maximizing efficiency.
+This became especially useful while comparing different strategies and testing whether changes actually improved the program instead of only making the code appear more optimized.
 
-*   **Complex Strategy O(n log n):**
-    *   **Algorithm:** Radix Sort (LSD) adaptation using mapped ranks.
-    *   **Justification:** Instead of sorting raw integer values (which could require up to 32 bits), we first map the array to discrete ranks (0 to N-1). The algorithm evaluates the binary representation of these ranks bit by bit. Zeros are pushed to stack `b`, ones are rotated in stack `a`. Because the outer loop runs log_2(N) times (the bit-length of the maximum rank) and the inner loop processes N elements, the time complexity is strictly O(n log n).
+---
 
-*   **Adaptive Strategy:**
-    *   **Justification:** Before any moves are made, a disorder metric (between 0 and 1) is calculated by counting out-of-order pairs. 
-        *   Disorder < 0.2: Triggers the Simple algorithm.
-        *   0.2 <= Disorder < 0.5: Triggers the Medium algorithm.
-        *   Disorder >= 0.5: Triggers the Complex algorithm.
+# Architecture
 
+One of our priorities during development was avoiding a monolithic Push_swap implementation.
 
-
-## Resources
-
-### References
-*   Big-O Notation and Time Complexity formulas.
-*   Donald Knuth's foundational algorithms.
-*   Push_swap subject documentation version 1.1.
-
-
-## Library Overview
-
-To ensure maintainability and readability, the project is structured with a highly modular architecture. Instead of a monolithic codebase, functions are grouped by responsibility.
-
-### The Core Architecture (`push_swap.h`)
-This is the main header of the project, orchestrating the flow of data. To make navigation easier, the functions are divided into logical domains:
-
-*   **Parser & Validation (`is_valid`, `has_duplicate`, `parse_arguments`):** The frontline defense of the program. It ensures data integrity by preventing duplicates, validating integer limits, and identifying user flags before any memory is allocated.
-*   **Stack Management (`init_push_swap`, `free_stack`, `get_rank`):** Responsible for the lifecycle of the data structure, ensuring safe memory allocation and strict leak prevention (`free_stack`) during cleanup.
-*   **The Instruction Set (`pa`, `ra`, `sa`, `rrr`, etc.):** Clean, isolated implementations of the mandatory physical movements allowed by the project rules.
-*   **Metrics & Benchmarking (`compute_disorder`, `benchmark`):** Advanced diagnostic tools that analyze the stack's initial state to feed the Adaptive strategy, dynamically choosing the best algorithm based on mathematical disorder.
-*   **Controllers (`simple_sort`, `medium_sort`, `complex_sort`):** The execution entry points that trigger the respective algorithmic strategies.
-
-### Algorithmic Modules
-To separate the mathematical logic from the structural logic, the sorting algorithms are contained within their own domains:
-
-*   `src/algorithms/common/common.h`: The heart of the cost-engine (Turk Sort algorithm). It calculates the "cheapest" move possible. By isolating this engine in a `common` module, it can be shared and reused by both the Simple and Medium strategies, proving strong code reusability.
-*   `src/algorithms/simple/` & `src/algorithms/medium/`: Hold the specific logic for $O(n^2)$ and $O(n\sqrt{n})$ partitioning, feeding their data into the `common` cost-engine.
-*   `src/algorithms/complex/complex.h`: Houses the Radix Sort strategy. Because Radix relies on binary bitwise operations rather than individual move-cost calculations, it is intentionally decoupled from the Turk engine. It runs independently, mathematically optimized to respect the strict movement limits of the curriculum.
-
-### Auxiliary Functions (`libft`)
-This project utilizes a customized, streamlined version of my personal C library, `libft`. To maintain a lightweight footprint, only the essential string manipulation and memory functions required for `push_swap` were included. 
-
-The complete, standard version of my library can be explored here: [devadrianoabner/lib_ft](https://github.com/devadrianoabner/lib_ft).
-
-## Project Structure
-
-The codebase is strictly organized by domain. This modularity ensures that the parsing logic, the mathematical metrics, and the sorting algorithms are completely independent of each other.
+The project is separated by responsibility:
 
 ```text
 .
-├── Makefile                # Compilation rules and execution targets
+├── Makefile
 ├── include/
-│   └── push_swap.h         # Core header file centralizing all prototypes and structures
-├── lib_ft/                 # Customized, lightweight C library for memory and strings
+│   └── push_swap.h
+├── lib_ft/
 └── src/
-    ├── main.c              # Program entry point
-    ├── algorithms/         # The core sorting logic
-    │   ├── common/         # Cost-engine (Turk Sort) shared between Simple and Medium
-    │   ├── complex/        # Radix Sort implementation O(n log n)
-    │   ├── medium/         # Chunk Sort implementation O(n√n)
-    │   └── simple/         # Baseline Turk Sort for tiny stacks O(n²)
-    ├── error/              # Error handling and safe exits
-    ├── init/               # Data structure initialization
-    ├── metrics/            # Diagnostics: counts operations, benchmarks, and calculates disorder
-    ├── operations/         # The allowed physical moves (pa, pb, ra, rra, sa, etc.)
-    ├── parse/              # Input validation, flag detection, and duplicate checks
-    ├── stack/              # Linked list management (building, inspecting, and freeing)
-    └── strategy/           # The Dispatcher: selects the algorithm based on the stack's disorder
+    ├── main.c
+    │
+    ├── algorithms/
+    │   ├── common/
+    │   ├── simple/
+    │   ├── medium/
+    │   └── complex/
+    │
+    ├── error/
+    ├── init/
+    ├── metrics/
+    ├── operations/
+    ├── parse/
+    ├── stack/
+    └── strategy/
 ```
 
-### Git Workflow & Branching Strategy
+### `parse/`
 
-Because this project was developed collaboratively, we adopted a strict feature-branch workflow inspired by Git Flow. This prevented merge conflicts and ensured that every algorithm and feature was thoroughly tested in isolation before reaching production. 
+Responsible for interpreting and validating command-line arguments.
 
-Our repository history reflects this professional methodology through structured branch naming conventions:
+This includes:
 
-*   **`feat/*` (Feature Branches):** Used to develop isolated functionalities. 
-    *   *Examples:* `feat/parser-validation`, `feat/strategy-dispatch`, `feat/disorder-metric`, `feat/medium`, `feat/complex`.
-*   **`refactor/*` (Refactoring Branches):** Used when restructuring existing code without altering external behavior, ensuring the codebase remained clean as the complexity grew.
-    *   *Example:* `refactor/parser-flags`.
-*   **`fix/*` (Bugfix Branches):** Dedicated to resolving specific bugs or formatting issues without disrupting the main development flow.
-    *   *Examples:* `fix/removed-tail-dependencies` (pointer safety), `fix/norminette` (compliance with the 42 coding standard).
+* numeric validation;
+* duplicate detection;
+* integer range validation;
+* strategy flag detection.
 
-## Technical Choices
+### `stack/`
 
-*   **Rank Normalization:** To prevent overflow issues and standardize the Radix sort, all input integers are indexed and replaced by their sequential rank before the actual sorting begins.
-*   **Modular Architecture:** The project is heavily decoupled. Parsing, algorithms, and stack operations (`sa`, `pb`, `rra`, etc.) live in strict, isolated directories. The cost-engine was built as a `common` library so it could be modularly shared between different complexity strategies.
-*   **Memory Management:** All heap-allocated memory is properly freed when necessary, with zero tolerance for leaks. In case of errors (e.g., duplicates, non-integers), the program safely frees resources and outputs "Error" to standard error.
+Contains the linked-list logic used to represent the stacks.
 
-### AI usage & The Paradigm Shift in Learning
+Responsibilities include:
 
-As encouraged by the curriculum for reducing tedious tasks and exploring technical explanations, AI was used throughout this project as a pair-programming partner. However, its role extended far beyond algorithm structuring:
+* building stacks;
+* inspecting nodes;
+* assigning and retrieving ranks;
+* managing stack memory;
+* safely freeing allocated structures.
 
-*   **Understanding Bitwise Logic:** AI helped demystify how to extract specific bits using shifts (`>>`) and masks (`&`) to construct the Radix Sort condition without providing raw code.
+### `operations/`
 
-*   **Mathematical Structuring:** For the O(n√n) chunk limit calculation, AI assisted in brainstorming a brute-force integer square-root `while` loop, allowing us to bypass the external `<math.h>` library.
+Contains the mandatory Push_swap instruction set.
 
-*   **Architecture & Pointer Debugging:** Used as a sounding board to trace logic flaws, specifically catching a critical pointer trap where `stack_a` head references could be lost during consecutive `pb` operations inside while-loops.
+Each operation is isolated from the algorithms themselves:
 
-*   **Architecture & Pointer Debugging:** Used as a sounding board to trace logic flaws, specifically catching a critical pointer trap where `stack_a` head references could be lost during consecutive `pb` operations.
+```text
+sa  sb  ss
 
-*   **Mathematical Structuring:** For the O(n√n) chunk limit calculation, AI assisted in brainstorming a brute-force integer square-root `while` loop, allowing us to bypass the external `<math.h>` library.
+pa  pb
 
-*   **Continuous Code Review:** When I started studying high-level programming in 2021(`adrianda`), a thorough code review could take days to complete. Today, it takes hours and a few thousand tokens. This AI-assisted review is a continuous evolution of the workflow I’ve applied to my previous 42 projects, such as [ft_printf](https://github.com/devadrianoabner/ft_printf) and [Get Next Line (GNL)](https://github.com/devadrianoabner/get_next_line). However, this speed requires strict discipline to ensure my "debugging eye" remains sharp and independent.
+ra  rb  rr
 
-*   **Information Consumption & Conceptual Debate:** The traditional routine of passively watching tutorials or scrolling through `man` pages has evolved. Now, I frequently use AI as an interactive intermediary. Even when consulting primary sources, I feed the articles or documentation into the AI to debate the concepts, test edge cases, and solidify my understanding. Documenting this process has drastically improved my knowledge absorption and project creation methodology.
+rra rrb rrr
+```
 
-Following the 42 guidelines, AI has become an undeniable pillar of modern production—a tool that drastically reduces development time when used correctly. 
+This makes the algorithmic code responsible for deciding **what should happen**, while the operation layer is responsible for **performing it**.
 
-This shift leaves us with a defining reflection for our generation of software engineers: *Are AI tools forging developers with unprecedented agility, or are they silently eroding our foundational problem-solving grit?* The answer, ultimately, lies not in the AI itself, but in the consciousness and discipline of the developer wielding it.
+### `algorithms/common/`
+
+Contains reusable algorithmic logic.
+
+The cost engine used by the Turk-based strategies lives here instead of being duplicated between algorithms.
+
+It includes concepts such as:
+
+* node positioning;
+* target positioning;
+* movement cost;
+* combined rotations;
+* cheapest-node selection;
+* returning nodes to stack `a`.
+
+### `algorithms/simple/`
+
+Contains the Turk-based `O(n²)` strategy.
+
+### `algorithms/medium/`
+
+Contains the Chunk-based `O(n√n)` strategy while reusing parts of the common cost engine.
+
+### `algorithms/complex/`
+
+Contains the Binary Radix `O(n log n)` implementation.
+
+Unlike the Turk-based algorithms, Radix is primarily driven by rank normalization and bitwise operations, so it remains largely independent from the common movement-cost engine.
+
+### `metrics/`
+
+Contains the analytical side of the project:
+
+* disorder calculation;
+* benchmark information;
+* operation counting.
+
+### `strategy/`
+
+Acts as the dispatcher between the algorithms.
+
+It receives the input characteristics and determines which sorting strategy should run.
+
+---
+
+# Technical Decisions
+
+## Rank Normalization
+
+Raw integers are converted into sequential ranks before algorithms that benefit from normalized values are executed.
+
+For example:
+
+```text
+Input:
+
+42  -100  7  999  0
+
+Ranks:
+
+3     0   2   4   1
+```
+
+The ordering information remains identical while the values become significantly easier to manipulate algorithmically.
+
+---
+
+## Shared Cost Engine
+
+Rather than duplicating the Turk movement logic, the project places reusable calculations in a common module.
+
+This allows multiple strategies to use concepts such as:
+
+```text
+position
++
+target position
++
+rotation cost
++
+combined movement
+=
+candidate cost
+```
+
+This decision made the architecture considerably easier to maintain as new strategies were introduced.
+
+---
+
+## Memory Management
+
+Because stacks are represented dynamically, pointer ownership and cleanup were important throughout the project.
+
+All allocated structures are released when no longer required, including error paths.
+
+One particularly useful debugging lesson came from operations that modify the head of a stack.
+
+Repeated `pb` operations, for example, can easily lead to stale or lost head references when the pointer lifecycle is misunderstood.
+
+Tracking this kind of problem reinforced something that has appeared repeatedly throughout my 42 projects:
+
+**in C, understanding who owns a pointer is often more important than understanding the individual line that crashed.**
+
+---
+
+# Git Workflow
+
+This project was developed collaboratively, so we deliberately avoided working directly on `main`.
+
+Development was divided into focused branches.
+
+Examples from the repository history include:
+
+```text
+feat/argv-formats
+feat/benchmark
+feat/complex
+feat/disorder-metric
+feat/error-cleanup
+feat/medium
+feat/operations
+feat/parser-validation
+feat/simple
+feat/stack-a
+feat/strategy-dispatch
+
+refactor/parser-flags
+
+fix/norminette
+fix/removed-tail-dependencies
+```
+
+We also used **Conventional Commits** to make the history easier to understand.
+
+Typical commit categories included:
+
+```text
+feat:
+fix:
+refactor:
+```
+
+The goal was for a commit to explain not only that something changed, but **why that change existed**.
+
+---
+
+# Collaboration
+
+`push_swap` was developed together with [adrianda](https://github.com/devadrianoabner).
+
+Unlike my previous individual 42 projects, working on Push_swap required us to think much more deliberately about:
+
+* dividing responsibilities;
+* avoiding conflicting changes;
+* communicating technical decisions;
+* structuring branches;
+* documenting progress;
+* integrating independently developed features.
+
+We used a Kanban-style workflow through Trello to organize tasks and keep the development process visible.
+
+The project board can be found here:
+
+[Push_swap Trello Board](https://trello.com/b/hEQeEnAV)
+
+One thing I found particularly valuable was how much technical communication happened indirectly through good task descriptions, branches and commit messages.
+
+That made the repository itself part of the communication process instead of treating Git only as a place to upload finished code.
+
+---
+
+# Testing & Debugging
+
+A large part of the project was not writing new algorithms, but trying to break what we already had.
+
+The implementation was tested against scenarios including:
+
+* no arguments;
+* a single integer;
+* already sorted inputs;
+* reverse-sorted inputs;
+* very small stacks;
+* large stacks;
+* negative integers;
+* `INT_MIN`;
+* `INT_MAX`;
+* duplicate values;
+* malformed arguments;
+* different argument formats;
+* strategy flags;
+* benchmark mode;
+* repeated executions;
+* Norminette requirements;
+* Makefile rules;
+* Push_swap checker validation.
+
+Testing also helped expose bugs that were difficult to notice through normal execution, particularly around pointer state, parsing and operations involving very small stacks.
+
+One lesson from the final stages of this project was that:
+
+**a sorting algorithm being logically correct does not automatically mean the program around it is correct.**
+
+Parsing, memory, stack operations, edge cases and output behavior are just as important as the algorithm itself.
+
+---
+
+# AI-Assisted Learning
+
+AI tools were used during the development process as a learning, debugging and review tool.
+
+Some of the areas where they were useful included:
+
+### Bitwise reasoning
+
+Understanding expressions used by Radix Sort such as:
+
+```c
+(rank >> bit) & 1
+```
+
+and reasoning about how individual bits determine stack operations.
+
+### Algorithm discussion
+
+Comparing different approaches for Simple, Medium and Complex strategies and reasoning about their complexity trade-offs.
+
+### Mathematical reasoning
+
+Exploring ways of calculating values such as approximately `√n` without depending on unnecessary external libraries.
+
+### Pointer debugging
+
+Tracing stack-head changes and ownership problems during operations such as consecutive pushes.
+
+### Testing
+
+Generating unusual and adversarial inputs helped expose assumptions that were easy to miss when testing only manually chosen examples.
+
+### Code review
+
+AI was also useful as an additional review layer for:
+
+* suspicious pointer behavior;
+* duplicated logic;
+* architecture;
+* edge cases;
+* possible leaks;
+* inconsistent validation.
+
+The important part of this process for me was not treating an AI-generated answer as proof that the implementation was correct.
+
+I still needed to understand the behavior, reproduce the problem, test the proposed reasoning and be able to explain the resulting code.
+
+That distinction became especially important in a project centered around algorithms.
+
+---
+
+# What I Learned
+
+`push_swap` ended up teaching me considerably more than how to sort numbers.
+
+It gave me practical experience with:
+
+* linked lists;
+* pointer manipulation;
+* memory ownership;
+* input parsing;
+* defensive validation;
+* algorithmic complexity;
+* cost-based algorithms;
+* partitioning strategies;
+* binary Radix Sort;
+* bitwise operations;
+* rank normalization;
+* dynamic strategy selection;
+* benchmarking;
+* modular C architecture;
+* debugging larger C programs;
+* Git branching workflows;
+* Conventional Commits;
+* collaborative development.
+
+More importantly, it changed how I approach projects.
+
+With earlier 42 projects it was sometimes tempting to start implementing as soon as I understood the basic idea.
+
+Push_swap made the cost of doing that much more obvious.
+
+Reading the subject carefully, understanding the constraints, designing the architecture and thinking about how the program would be tested saved considerably more time than immediately writing code.
+
+---
+
+# Previous 42 Projects
+
+This project builds on concepts I learned throughout the first stages of the 42 curriculum.
+
+### Libft
+
+My implementation of a custom C library containing recreated libc functions, utilities and linked-list functions.
+
+[RegulusRK/libft](https://github.com/RegulusRK/libft)
+
+### ft_printf
+
+My implementation of a simplified version of `printf`, focused on variadic functions and formatted output.
+
+[RegulusRK/ft_printf](https://github.com/RegulusRK/ft_printf)
+
+### get_next_line
+
+My implementation of a function capable of reading a file descriptor one line at a time while managing buffered data.
+
+[RegulusRK/get_next_line](https://github.com/RegulusRK/get_next_line)
+
+---
+
+## Authors
+
+**Rafael — `rafcrist`**
+GitHub: [@RegulusRK](https://github.com/RegulusRK)
+
+**Adriano — `adrianda`**
+GitHub: [@devadrianoabner](https://github.com/devadrianoabner)
+
+---
+
+*42 São Paulo — Push_swap*
